@@ -54,7 +54,7 @@ export class BooksService {
             title: createBookDto.title,
             author: createBookDto.author,
             isbn: createBookDto.isbn,
-            PublisHerYear: createBookDto.PublisHerYear,
+            PublisHerYear: createBookDto.PublishYear,
             isAvailabel: this.books[bookIndex].isAvailabel,
         };
         this.books[bookIndex] = updatedBook;

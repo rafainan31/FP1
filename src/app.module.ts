@@ -7,15 +7,24 @@ import { AuthModule } from './auth/auth.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
+const observeAppKey = process.env.OBSERVE_APP_KEY?.trim();
+const observeAppSecret = process.env.OBSERVE_APP_SECRET?.trim();
+
+if (Boolean(observeAppKey) !== Boolean(observeAppSecret)) {
+  throw new Error('Set both OBSERVE_APP_KEY and OBSERVE_APP_SECRET to enable NestJS Observe');
+}
+
 @Module({
   imports: [
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
-    // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com
-    ObserveModule.forRoot({
-      appKey: 'YOUR_APP_KEY',
-      appSecret: 'YOUR_APP_SECRET',
-      serviceId: 'api-b',
-    }),
+    ...(observeAppKey && observeAppSecret
+      ? [
+          ObserveModule.forRoot({
+            appKey: observeAppKey,
+            appSecret: observeAppSecret,
+            serviceId: 'api-b',
+          }),
+        ]
+      : []),
     BooksModule,
     AuthModule,
   ],

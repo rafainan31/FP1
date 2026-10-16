@@ -76,6 +76,8 @@ In production applications, observability is essential for understanding how you
 
 [NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
 
+To enable Observe, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` to the credentials for your Observe application before starting the server. If neither variable is set, Observe is disabled. If only one is set, the application fails at startup with a configuration error.
+
 - **Distributed tracing:** Follow requests across services and understand how they flow through your system.
 - **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
 - **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
