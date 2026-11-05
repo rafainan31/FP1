@@ -6,6 +6,9 @@ import { BooksModule } from './books/books.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { UserModule } from './user/user.module.js';
 import { LogMiddlewareMiddleware } from './middleware/log-middleware/log-middleware.middleware.js';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import Joi from 'joi';
+import { TypeOrmModule } from '@nestjs/typeorm';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -17,7 +20,29 @@ if (Boolean(observeAppKey) !== Boolean(observeAppSecret)) {
 }
 
 @Module({
-  imports: [BooksModule, AuthModule, UserModule],
+  imports: [
+    BooksModule, 
+    AuthModule, 
+    UserModule, 
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validationSchema: Joi.object({
+        PORT: Joi.number().default(3000),
+        NODE_ENV: Joi.string().valid('development', 'production').default('development'),
+        DB_HOST: Joi.string().required(),
+        DB_PORT: Joi.number().required(),
+        DB_USER: Joi.string().required(),
+        DB_PASSWORD: Joi.string().required(),
+      }),
+    }),
+
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (ConfigService: ConfigService) => ({
+        type:
+      })
+    })
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

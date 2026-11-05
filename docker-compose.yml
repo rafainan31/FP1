@@ -1,0 +1,17 @@
+services:
+  # Nama service container database
+  postgrate-bd:
+    image: postgres:16-alpine
+    container_name: nanzah_postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: nanzah
+      POSTGRES_PASSWORD: nanzah31
+      POSTGRES_DB: nanz_garage_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_volume:/var/lib/postgresql/data
+
+volumes:
+  postgres_data_volume:
